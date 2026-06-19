@@ -1,149 +1,700 @@
-# 📦 Rentease – Peer-to-Peer Rental Management Platform
+# 🚀 RentEase – Peer-to-Peer Rental Management Platform
 
-**Rentease** is a full-stack MERN web application designed to simplify and streamline peer-to-peer item rentals. It allows users to list items they own, browse items available for rent, manage bookings, track rental activity, and communicate through a unified platform.
+RentEase is a full-stack MERN application that enables users to rent, lend, and manage items through a secure and structured rental ecosystem. The platform provides role-based access, booking workflows, item management, and administrative controls to ensure a transparent and trustworthy rental experience.
 
-The system brings structure, trust, and transparency to the sharing economy by providing verified user profiles, booking workflows, owner approvals, rental tracking, and an admin oversight layer.
+## 🌟 Overview
 
-Built with  **MongoDB, Express.js, React.js, and Node.js** , the application focuses on scalability, modular architecture, and future-ready expansion such as payment integration and cloud storage.
+The sharing economy is growing rapidly, but renting personal items often lacks trust, organization, and security. RentEase addresses these challenges by providing a centralized platform where users can:
+
+* List items for rent
+* Browse available items
+* Submit rental requests
+* Manage bookings and approvals
+* Track rental status
+* Verify user identities
+* Resolve disputes through administrative oversight
+
+The system is designed with scalability and maintainability in mind, allowing future integration of cloud storage, payment gateways, notifications, and real-time communication.
 
 ---
 
-## 🚀 Key Features
+## ✨ Features
 
-* **User Authentication & Verification** – Secure login, ID verification, and role-based access.
-* **Item Listing System** – Owners can upload images, set rental rates, and manage availability.
-* **Rental Booking Flow** – Structured request → approval → pickup → completion cycle.
-* **Admin Panel** – User verification, complaint handling, and platform monitoring.
-* **Dashboard for All Roles** – Tailored views for owners, renters, and admins.
-* **Local File Uploads (with cloud-ready architecture)** – Images and documents stored locally for now, with planned integration of AWS S3 / Cloudinary.
-* **Scalable Backend Architecture** – REST APIs with clean modular controllers, routes, and services.
-* **Future Enhancements** – Payment gateway, automated security deposits, chat system, push notifications.
+### 🔐 Authentication & Authorization
+
+* JWT-based authentication
+* Secure password hashing using Bcrypt
+* Role-based access control
+* User verification workflow
+* Protected routes and middleware
+
+### 📦 Item Management
+
+* Create, update, and delete listings
+* Upload item images
+* Set rental pricing and availability
+* Manage item inventory
+
+### 📅 Rental Workflow
+
+* Request rental bookings
+* Owner approval/rejection system
+* Rental lifecycle tracking
+* Booking status management
+* Rental history records
+
+### 👤 User Dashboard
+
+* View listed items
+* Track active rentals
+* Manage booking requests
+* Update profile information
+
+### 🛡️ Admin Dashboard
+
+* User verification management
+* Complaint handling
+* Platform monitoring
+* Content moderation
+
+### 📁 File Upload System
+
+* Image uploads using Multer
+* Local file storage architecture
+* Cloud migration ready (AWS S3 / Cloudinary)
+
+---
+
+## 🏗️ System Architecture
+
+```text
+User
+ │
+ ▼
+React Frontend
+ │
+ ▼
+Express REST API
+ │
+ ├── Authentication Layer
+ ├── Booking Management
+ ├── Item Management
+ ├── User Management
+ └── Admin Services
+ │
+ ▼
+MongoDB Database
+```
 
 ---
 
 ## 🛠️ Tech Stack
 
-**Frontend:** React.js, Axios, Tailwind/Custom CSS
+### Frontend
 
-**Backend:** Node.js, Express.js
+* React.js
+* Axios
+* HTML5
+* CSS3
+* JavaScript
 
-**Database:** MongoDB (Mongoose ORM)
+### Backend
 
-**Storage:** Local file system → planned cloud migration
+* Node.js
+* Express.js
 
-**Tools:** JWT Auth, Multer, Bcrypt, Nodemailer
+### Database
 
----
+* MongoDB
+* Mongoose ODM
 
-## 📁 Project Structure (High-Level)RENTEASE
+### Authentication & Security
 
-<pre class="overflow-visible!" data-start="564" data-end="1953"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre!"><span><span>RENTEASE
-│
-├── server/                  </span><span># Backend (Node.js + Express)</span><span>
-│   ├── config/              </span><span># DB config, environment setup, utility configs</span><span>
-│   ├── controllers/         </span><span># Route logic / request handlers</span><span>
-│   ├── middleware/          </span><span># Auth, validation, file upload, admin checks</span><span>
-│   ├── models/              </span><span># Mongoose schemas & database models</span><span>
-│   ├── routes/              </span><span># API route definitions</span><span>
-│   └── app.js               </span><span># Main Express app entry point</span><span>
-│
-├── src/                     </span><span># Frontend (React + Vite + TypeScript)</span><span>
-│   ├── components/          </span><span># Reusable UI components</span><span>
-│   ├── hooks/               </span><span># Custom React hooks (auth, form, fetchers)</span><span>
-│   ├── pages/               </span><span># Standalone page-level components</span><span>
-│   ├── services/            </span><span># API service functions (Axios wrappers)</span><span>
-│   ├── stores/              </span><span># State management (Zustand/Context)</span><span>
-│   ├── utils/               </span><span># Helper functions & constants</span><span>
-│   ├── App.tsx              </span><span># Root component</span><span>
-│   └── main.tsx             </span><span># App bootstrap entry</span><span>
-│
-├── uploads/                 </span><span># Local storage for uploaded images/docs</span><span>
-│
-├── server.js           </span><span># server file to run backend</span><span>
-├── .</span><span>env</span><span></span><span>               # Environment variables</span><span>
-├── .gitignore               </span><span># Git ignored files</span><span>
-├── index.html               </span><span># Frontend HTML template</span><span>
-└── package.json             </span><span># Project metadata & dependencies</span><span>
-</span></span></code></div></div></pre>
+* JWT (JSON Web Token)
+* Bcrypt
+
+### File Handling
+
+* Multer
+
+### Additional Tools
+
+* Nodemailer
+* Git
+* GitHub
 
 ---
 
-# 📌 Backend API Architecture (Express.js)
+## 📂 Project Structure
 
-Rentease aims to make renting as easy as online shopping — creating a trusted and user-friendly ecosystem where anyone can share or borrow items effortlessly.
-
-# 🛠️ Installation & Setup Guide
-
-Follow these steps to run **Rentease** locally on your machine.
+```text
+RENTEASE
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── app.js
+│
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── pages/
+│   ├── services/
+│   ├── stores/
+│   ├── utils/
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── uploads/
+│
+├── server.js
+├── .env
+├── .gitignore
+├── package.json
+└── README.md
+```
 
 ---
 
-## **1️⃣ Prerequisites**
+## 📌 Core Functionalities
 
-Make sure the following are installed:
+### User Module
 
-* **Node.js** (v16+ recommended)
-* **MongoDB** (local or Atlas Cloud)
-* **Git**
-* A package manager (**npm** or  **yarn** )
+* Registration
+* Login
+* Profile Management
+* Identity Verification
+
+### Item Module
+
+* Add Listings
+* Edit Listings
+* Remove Listings
+* Upload Images
+
+### Booking Module
+
+* Create Booking Requests
+* Approve or Reject Requests
+* Track Rental Progress
+* Complete Transactions
+
+### Admin Module
+
+* Verify Users
+* Manage Complaints
+* Monitor Platform Activity
 
 ---
 
-## **2️⃣ Clone the Repository**
+## ⚙️ Installation Guide
 
-git clone https://github.com/maridulwalia/rentease.git
+### Prerequisites
+
+Ensure the following software is installed:
+
+* Node.js (v16+)
+* MongoDB
+* Git
+* npm or yarn
+
+---
+
+### Clone Repository
+
+```bash
+git clone https://github.com/yourusername/rentease.git
 cd rentease
+```
 
 ---
 
-## **3️⃣ Backend & Frontend Setup**
+### Install Dependencies
 
-### Navigate to backend folder:
+#### Backend
 
-<pre class="overflow-visible!" data-start="639" data-end="661"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>cd</span><span> backend
-</span></span></code></div></div></pre>
+```bash
+cd server
+npm install
+```
 
-### Install dependencies:
+#### Frontend
 
-<pre class="overflow-visible!" data-start="689" data-end="712"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span>npm install
-</span></span></code></div></div></pre>
+```bash
+cd ..
+npm install
+```
 
-### Create a `.env` file:
+---
 
-**Database Configuration**
+### Configure Environment Variables
 
+Create a `.env` file in the root directory:
+
+```env
 MONGODB_URI=mongodb://localhost:27017/rentease
 
 NODE_ENV=development
 
-**JWT Configuration**
-
-JWT_SECRET=your_key
-
-**Server Configuration**
+JWT_SECRET=your_secret_key
 
 PORT=5000
 
 FRONTEND_URL=http://localhost:5173
 
-# File Upload Configuration
-
-UPLOAD_PATH=./server/uploads
+UPLOAD_PATH=./uploads
 
 MAX_FILE_SIZE=5242880
+```
 
-### Start backend server:
+---
 
-1. Open a terminal
-   2. Enter node server.js
+### Start Backend
 
-Backend will run on:
+```bash
+node server.js
+```
 
-👉 **[http://localhost:5000]()**
+Backend runs at:
 
-1. Open a new teerminal
-   2. Enter npm run dev
+```text
+http://localhost:5000
+```
 
-Frontend will run on:
+---
 
-👉 **[http://localhost:5]()173**
+### Start Frontend
+
+```bash
+npm run dev
+```
+
+Frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🔄 Rental Lifecycle
+
+```text
+Item Listed
+      │
+      ▼
+Rental Request
+      │
+      ▼
+Owner Approval
+      │
+      ▼
+Item Pickup
+      │
+      ▼
+Active Rental
+      │
+      ▼
+Item Return
+      │
+      ▼
+Booking Completed
+```
+
+---
+
+## 🚧 Future Enhancements
+
+* AWS S3 Integration
+* Cloudinary Media Storage
+* Razorpay / Stripe Payments
+* Security Deposit System
+* Real-Time Chat
+* Push Notifications
+* Rental Analytics Dashboard
+* Email Notifications
+* Mobile Application
+
+---
+
+## 📈 Key Learning Outcomes
+
+Through RentEase, I gained hands-on experience in:
+
+* Full-Stack MERN Development
+* REST API Design
+* Authentication & Authorization
+* MongoDB Data Modeling
+* File Upload Handling# 🚀 RentEase – Peer-to-Peer Rental Management Platform
+
+RentEase is a full-stack MERN application that enables users to rent, lend, and manage items through a secure and structured rental ecosystem. The platform provides role-based access, booking workflows, item management, and administrative controls to ensure a transparent and trustworthy rental experience.
+
+## 🌟 Overview
+
+The sharing economy is growing rapidly, but renting personal items often lacks trust, organization, and security. RentEase addresses these challenges by providing a centralized platform where users can:
+
+* List items for rent
+* Browse available items
+* Submit rental requests
+* Manage bookings and approvals
+* Track rental status
+* Verify user identities
+* Resolve disputes through administrative oversight
+
+The system is designed with scalability and maintainability in mind, allowing future integration of cloud storage, payment gateways, notifications, and real-time communication.
+
+---
+
+## ✨ Features
+
+### 🔐 Authentication & Authorization
+
+* JWT-based authentication
+* Secure password hashing using Bcrypt
+* Role-based access control
+* User verification workflow
+* Protected routes and middleware
+
+### 📦 Item Management
+
+* Create, update, and delete listings
+* Upload item images
+* Set rental pricing and availability
+* Manage item inventory
+
+### 📅 Rental Workflow
+
+* Request rental bookings
+* Owner approval/rejection system
+* Rental lifecycle tracking
+* Booking status management
+* Rental history records
+
+### 👤 User Dashboard
+
+* View listed items
+* Track active rentals
+* Manage booking requests
+* Update profile information
+
+### 🛡️ Admin Dashboard
+
+* User verification management
+* Complaint handling
+* Platform monitoring
+* Content moderation
+
+### 📁 File Upload System
+
+* Image uploads using Multer
+* Local file storage architecture
+* Cloud migration ready (AWS S3 / Cloudinary)
+
+---
+
+## 🏗️ System Architecture
+
+```text
+User
+ │
+ ▼
+React Frontend
+ │
+ ▼
+Express REST API
+ │
+ ├── Authentication Layer
+ ├── Booking Management
+ ├── Item Management
+ ├── User Management
+ └── Admin Services
+ │
+ ▼
+MongoDB Database
+```
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React.js
+* Axios
+* HTML5
+* CSS3
+* JavaScript
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB
+* Mongoose ODM
+
+### Authentication & Security
+
+* JWT (JSON Web Token)
+* Bcrypt
+
+### File Handling
+
+* Multer
+
+### Additional Tools
+
+* Nodemailer
+* Git
+* GitHub
+
+---
+
+## 📂 Project Structure
+
+```text
+RENTEASE
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── app.js
+│
+├── src/
+│   ├── components/
+│   ├── hooks/
+│   ├── pages/
+│   ├── services/
+│   ├── stores/
+│   ├── utils/
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── uploads/
+│
+├── server.js
+├── .env
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+---
+
+## 📌 Core Functionalities
+
+### User Module
+
+* Registration
+* Login
+* Profile Management
+* Identity Verification
+
+### Item Module
+
+* Add Listings
+* Edit Listings
+* Remove Listings
+* Upload Images
+
+### Booking Module
+
+* Create Booking Requests
+* Approve or Reject Requests
+* Track Rental Progress
+* Complete Transactions
+
+### Admin Module
+
+* Verify Users
+* Manage Complaints
+* Monitor Platform Activity
+
+---
+
+## ⚙️ Installation Guide
+
+### Prerequisites
+
+Ensure the following software is installed:
+
+* Node.js (v16+)
+* MongoDB
+* Git
+* npm or yarn
+
+---
+
+### Clone Repository
+
+```bash
+git clone https://github.com/yourusername/rentease.git
+cd rentease
+```
+
+---
+
+### Install Dependencies
+
+#### Backend
+
+```bash
+cd server
+npm install
+```
+
+#### Frontend
+
+```bash
+cd ..
+npm install
+```
+
+---
+
+### Configure Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+MONGODB_URI=mongodb://localhost:27017/rentease
+
+NODE_ENV=development
+
+JWT_SECRET=your_secret_key
+
+PORT=5000
+
+FRONTEND_URL=http://localhost:5173
+
+UPLOAD_PATH=./uploads
+
+MAX_FILE_SIZE=5242880
+```
+
+---
+
+### Start Backend
+
+```bash
+node server.js
+```
+
+Backend runs at:
+
+```text
+http://localhost:5000
+```
+
+---
+
+### Start Frontend
+
+```bash
+npm run dev
+```
+
+Frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## 🔄 Rental Lifecycle
+
+```text
+Item Listed
+      │
+      ▼
+Rental Request
+      │
+      ▼
+Owner Approval
+      │
+      ▼
+Item Pickup
+      │
+      ▼
+Active Rental
+      │
+      ▼
+Item Return
+      │
+      ▼
+Booking Completed
+```
+
+---
+
+## 🚧 Future Enhancements
+
+* AWS S3 Integration
+* Cloudinary Media Storage
+* Razorpay / Stripe Payments
+* Security Deposit System
+* Real-Time Chat
+* Push Notifications
+* Rental Analytics Dashboard
+* Email Notifications
+* Mobile Application
+
+---
+
+## 📈 Key Learning Outcomes
+
+Through RentEase, I gained hands-on experience in:
+
+* Full-Stack MERN Development
+* REST API Design
+* Authentication & Authorization
+* MongoDB Data Modeling
+* File Upload Handling
+* Role-Based Access Control
+* Software Architecture Design
+* Version Control with Git
+
+---
+
+## 👨‍💻 Author
+
+**Naman Mittal**
+
+Computer Science Engineering Student
+
+GitHub: https://github.com/Naman112004
+
+Email: [namanmittal1104@gmail.com](mailto:namanmittal1104@gmail.com)
+
+---
+
+⭐ If you found this project useful, consider giving it a star on GitHub!
+
+* Role-Based Access Control
+* Software Architecture Design
+* Version Control with Git
+
+---
+
+## 👨‍💻 Author
+
+**Naman Mittal**
+
+Computer Science Engineering Student
+
+GitHub: https://github.com/Naman112004
+
+Email: [namanmittal1104@gmail.com](mailto:namanmittal1104@gmail.com)
+
+---
+
+⭐ If you found this project useful, consider giving it a star on GitHub!
